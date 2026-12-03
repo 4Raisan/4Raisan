@@ -4,39 +4,30 @@
   <img src="assets/header.svg" alt="Rashen Anupama — Building and deploying software" width="100%">
 </picture>
 
-I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering.
+I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering. I’m looking for graduate roles in those areas in 2028.
 
 ## 🚀 Featured projects
 
-<table><tr>
-<td width="33%" valign="top">
-<h3 align="center">🏠 <a href="https://github.com/4Raisan/Luxora">Luxora</a></h3>
-<p align="center"><img src="assets/badges/react.png" height="20" alt="React"> <img src="assets/badges/express.png" height="20" alt="Express"></p>
-<p>A home-concierge platform for customers, providers and administrators.</p>
-<p><strong>Highlights:</strong> Role-based booking and a CI pipeline that selects tests for each change.</p>
-</td>
-<td width="33%" valign="top">
-<h3 align="center">⚡ <a href="https://github.com/4Raisan/Quick-Drop-11">Quick Drop 11</a></h3>
-<p align="center"><img src="assets/badges/node.png" height="20" alt="Node.js"> <img src="assets/badges/storage.png" height="20" alt="Supabase"></p>
-<p>Share text, images and PDFs between devices using a four-digit code.</p>
-<p><strong>Highlights:</strong> Signed downloads and automatic expiry after 11 hours.</p>
-</td>
-<td width="33%" valign="top">
-<h3 align="center">🕸️ <a href="https://github.com/4Raisan/CodeWeb">CodeWeb</a></h3>
-<p align="center"><img src="assets/badges/js.png" height="20" alt="JavaScript"> <img src="assets/badges/browser.png" height="20" alt="Browser"></p>
-<p>Explore how files in a codebase connect through an interactive graph.</p>
-<p><strong>Highlights:</strong> A portable, single-file viewer that opens in your browser.</p>
-</td>
-</tr><tr>
-<td align="center"><a href="https://luxora.bond"><strong>Visit Luxora ↗</strong></a></td>
-<td align="center"><a href="https://quickdrop11.vercel.app/"><strong>Try Quick Drop ↗</strong></a></td>
-<td align="center"><a href="https://github.com/4Raisan/CodeWeb"><strong>View project ↗</strong></a></td>
-</tr></table>
+### [Luxora](https://github.com/4Raisan/Luxora)
+
+A home-concierge platform with separate booking flows for customers, providers and administrators. Its CI pipeline selects tests based on the files a change touches.
+
+<img src="assets/badges/react.png" height="22" alt="React"> <img src="assets/badges/express.png" height="22" alt="Express"> · [Visit Luxora ↗](https://luxora.bond)
+
+### [Quick Drop 11](https://github.com/4Raisan/Quick-Drop-11)
+
+Share text, images and PDFs between devices with a four-digit code. Downloads use signed links, and shared files expire after 11 hours.
+
+<img src="assets/badges/node.png" height="22" alt="Node.js"> <img src="assets/badges/storage.png" height="22" alt="Supabase"> · [Try Quick Drop ↗](https://quickdrop11.vercel.app/)
+
+### [CodeWeb](https://github.com/4Raisan/CodeWeb)
+
+Explore how files in a codebase connect. The interactive graph opens as a single HTML file that you can share or view offline.
+
+<img src="assets/badges/js.png" height="22" alt="JavaScript"> <img src="assets/badges/browser.png" height="22" alt="Browser"> · [Open CodeWeb ↗](https://4raisan.github.io/CodeWeb/)
 
 <details>
-<summary>Source code &amp; more projects</summary>
-
-[Luxora source](https://github.com/4Raisan/Luxora) · [Quick Drop source](https://github.com/4Raisan/Quick-Drop-11) · [CodeWeb source](https://github.com/4Raisan/CodeWeb)
+<summary>More projects</summary>
 
 | Project | What it is |
 | --- | --- |
@@ -53,8 +44,6 @@ I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and 
 <img src="assets/tool-python.svg" alt="Python" title="Python" width="34" height="34"> <img src="assets/tool-java.svg" alt="Java" title="Java" width="34" height="34"> <img src="assets/tool-js.svg" alt="JavaScript" title="JavaScript" width="34" height="34"> <img src="assets/tool-ts.svg" alt="TypeScript" title="TypeScript" width="34" height="34"> <img src="assets/tool-powershell.svg" alt="PowerShell" title="PowerShell" width="34" height="34"> <img src="assets/tool-react.svg" alt="React" title="React" width="34" height="34"> <img src="assets/tool-nextjs.svg" alt="Next.js" title="Next.js" width="34" height="34"> <img src="assets/tool-node.svg" alt="Node.js" title="Node.js" width="34" height="34"> <img src="assets/tool-express.svg" alt="Express" title="Express" width="34" height="34"> <img src="assets/tool-prisma.svg" alt="Prisma" title="Prisma" width="34" height="34"> <img src="assets/tool-postgres.svg" alt="SQL · PostgreSQL" title="SQL · PostgreSQL" width="34" height="34"> <img src="assets/tool-supabase.svg" alt="Supabase" title="Supabase" width="34" height="34"> <img src="assets/tool-docker.svg" alt="Docker" title="Docker" width="34" height="34"> <img src="assets/tool-actions.svg" alt="GitHub Actions" title="GitHub Actions" width="34" height="34"> <img src="assets/tool-vercel.svg" alt="Vercel" title="Vercel" width="34" height="34"> <img src="assets/tool-git.svg" alt="Git" title="Git" width="34" height="34">
 </p>
 
-**Coding agents** · Claude Code · Antigravity · Codex
-
 <details>
 <summary>Stack by category</summary>
 
@@ -66,7 +55,9 @@ I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and 
 
 ## 🌱 Open source
 
-- **Floci** · [CloudFormation tags](https://github.com/floci-io/floci/pull/7383) · [DynamoDB billing](https://github.com/floci-io/floci/pull/7931) · [S3 pagination](https://github.com/floci-io/floci/pull/6981)
+Floci merged my [DynamoDB billing fix](https://github.com/floci-io/floci/pull/7931). It makes CloudFormation honor on-demand billing when creating a DynamoDB table.
+
+- **More Floci contributions** · [CloudFormation tags](https://github.com/floci-io/floci/pull/7383) · [S3 pagination](https://github.com/floci-io/floci/pull/6981)
 - **xerj** · [Console range validation](https://github.com/xerj-org/xerj/pull/2607)
 
 ## 🔥 GitHub activity
