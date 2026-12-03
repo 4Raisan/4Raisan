@@ -11,8 +11,10 @@ SIZE = {"width": 880, "height": 224}
 def render(page, theme):
     page.emulate_media(color_scheme=theme)
     for source, name in (("stats", "stats"), ("calendar", "calendar"), ("snake", "snake")):
+        width = 220 if source == "stats" else SIZE["width"]
+        page.set_viewport_size({**SIZE, "width": width})
         page.goto((ASSETS / (source + ".svg")).as_uri())
-        page.locator("svg").evaluate("(e) => {e.style.width='880px'; e.style.height='224px'}")
+        page.locator("svg").evaluate("(e, width) => {e.style.width=width+'px'; e.style.height='224px'}", width)
         target = ASSETS / f"activity-{name}-{theme}"
         if source != "snake":
             page.screenshot(path=target.with_suffix(".png"), omit_background=True)

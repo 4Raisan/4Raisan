@@ -97,4 +97,4 @@ SVG at .generated/snake.svg before publishing, or run the complete GitHub workfl
 
 ## Public profile media
 
-The README uses raster artwork. The forest loop and its reduced-motion still are checked in. The refresh workflow renders the validated activity graphics into matching 880 × 224 PNG and animated WebP panels in both GitHub themes.
+The README uses raster artwork. The forest loop and its reduced-motion still are checked in. The refresh workflow renders the validated activity graphics into a 220 × 224 stats panel and 880 × 224 calendar panels in both GitHub themes.
