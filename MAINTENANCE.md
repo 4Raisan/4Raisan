@@ -5,10 +5,10 @@ README.md; the featured application source lives in the linked repositories.
 
 ## Requirements and settings
 
-Use Python 3.10 or newer. No Python packages need to be installed.
-Edit profile.json for the GitHub username, header text, and fixed UTC offset.
-Update the introduction, links, and image alt text in README.md when changing
-profile identity. Long header text may need layout adjustments in build_design.py.
+Use Python 3.10 or newer for the unit tests. The raster renderer additionally
+uses Pillow, Playwright and Chromium. The workflow pins their versions.
+Edit profile.json for the account and timezone. Update the banner media and
+README alt text together when the profile identity changes.
 
 The default timezone is Sri Lanka, UTC+05:30. Fixed offsets do not track daylight
 saving time. Contribution calendar dates are used exactly as GitHub returns them.
@@ -21,10 +21,9 @@ Run from the repository root:
 
 ```powershell
 python -m unittest discover -s tests -v
-python scripts/build_design.py
 ```
 
-Artwork generation updates the three assets/header SVGs without network access.
+The published banner files are assets/forest-loop.webp and assets/forest-still.webp.
 Tool icons are checked in; their source and license are in assets/SOURCES.md.
 
 ## Refresh activity locally
@@ -58,12 +57,12 @@ while its publish-backup.json recovery journal exists.
 
 The Refresh profile activity workflow runs at minute 17 every six hours (UTC),
 can be started manually from Actions, and runs when its workflow, scripts, tests,
-or profile.json change. It tests first, generates artwork, fetches activity using
+or profile.json change. It tests first, fetches activity using
 the built-in GITHUB_TOKEN, validates the snapshot, and commits changed outputs.
 It requires repository contents write permission. Overlapping refreshes are queued.
 
 README-only edits do not automatically refresh statistics. Editing profile.json
-does regenerate artwork and activity. The public profile can display cached images
+does regenerate activity. The public profile can display cached images
 briefly after a successful commit.
 
 ## Troubleshooting
