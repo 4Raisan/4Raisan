@@ -10,7 +10,7 @@ SIZE = {"width": 880, "height": 224}
 
 def render(page, theme):
     page.emulate_media(color_scheme=theme)
-    for source, name in (("stats", "stats"), ("calendar", "calendar"), ("snake", "snake")):
+    for source, name in (("stats", "stats-compact"), ("calendar", "calendar"), ("snake", "snake")):
         width = 220 if source == "stats" else SIZE["width"]
         page.set_viewport_size({**SIZE, "width": width})
         page.goto((ASSETS / (source + ".svg")).as_uri())
