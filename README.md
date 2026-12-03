@@ -4,7 +4,9 @@
   <img src="assets/header.svg" alt="Rashen Anupama — Building and deploying software" width="100%">
 </picture>
 
-I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering. I’m looking for graduate roles in those areas in 2028.
+I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering.
+
+**2028 graduate job search** · Cloud infrastructure and platform engineering roles.
 
 ## 🚀 Featured projects
 
