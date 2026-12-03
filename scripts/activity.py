@@ -1,4 +1,5 @@
 """Shared configuration, bounded API retries, and snapshot validation."""
+from calendar import month_abbr
 import json
 import os
 import time
@@ -19,6 +20,25 @@ CALENDAR_THEME = """
 @media(prefers-color-scheme:dark){:root{--surface:#0d1117;--border:#3d444d;--text:#f0f6fc;--muted:#9198a1;
 --ce:#151b23;--c0:#151b23;--c1:#033a16;--c2:#196c2e;--c3:#2ea043;--c4:#56d364;--cs:#d2a8ff}}
 """
+
+
+def month_labels(weeks, columns, right_edge, label_width):
+    """Keep the newest month visible and leave space between labels."""
+    starts = []
+    for index, (week, x) in enumerate(zip(weeks, columns)):
+        days = week['contributionDays']
+        first = next((day for day in days if day['date'].endswith('-01')), None)
+        if first is not None or index == 0:
+            month = (first or days[0])['date'][5:7]
+            starts.append((x, month_abbr[int(month)]))
+    labels = []
+    next_x = right_edge
+    for x, label in reversed(starts):
+        x = min(x, right_edge - label_width)
+        if x + label_width <= next_x:
+            labels.append((x, label))
+            next_x = x
+    return reversed(labels)
 
 
 def load_config():

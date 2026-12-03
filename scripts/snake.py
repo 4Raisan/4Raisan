@@ -1,8 +1,7 @@
 """Validate and frame the original Platane/snk SVG against the GitHub calendar."""
 import re
-from calendar import month_abbr
 import xml.etree.ElementTree as ET
-from activity import LEVELS, CALENDAR_THEME
+from activity import LEVELS, CALENDAR_THEME, month_labels
 
 
 def validate_cells(source, cells, weeks):
@@ -42,21 +41,8 @@ def prepare(source, calendar):
     last = weeks[-1]['contributionDays'][-1]['date']
     years = first[:4] if first[:4] == last[:4] else first[:4] + '–' + last[:4]
     labels = f'<g font-family="Arial,Helvetica,sans-serif"><text x="2" y="-42" fill="var(--text)" font-size="18">Contributions · {years}</text>'
-    previous_month = None
-    for column, week in zip(columns, weeks):
-        # A month starts at the column containing its first day, as on GitHub.
-        days = week['contributionDays']
-        boundary = next((d['date'] for d in days if d['date'].endswith('-01')), None)
-        date = boundary or days[0]['date']
-        month = date[:7]
-        if month != previous_month:
-            # Leave enough room for a three-letter month at the right edge.
-            next_week = weeks[1]['contributionDays'] if len(weeks) > 1 else []
-            short_first_month = column == columns[0] and any(
-                day['date'].endswith('-01') for day in next_week)
-            if not short_first_month and column <= columns[-1] - 28:
-                labels += f'<text x="{column:g}" y="-10" fill="var(--muted)" font-size="16">{month_abbr[int(date[5:7])]}</text>'
-            previous_month = month
+    for x, label in month_labels(weeks, columns, columns[-1] + 12, 40):
+        labels += f'<text x="{x:g}" y="-10" fill="var(--muted)" font-size="16">{label}</text>'
     labels += '</g>'
     x, y, width, height = map(float, doc.attrib['viewBox'].split())
     y -= 32

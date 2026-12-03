@@ -175,6 +175,12 @@ class ActivityTests(unittest.TestCase):
             activity.fetch('query', {}, opener, lambda _: None)
         self.assertEqual(opener.call_count, 4)
 
+    def test_latest_month_label_survives_right_edge(self):
+        weeks = [{'contributionDays': [{'date': date}]} for date in
+                 ('2026-11-01', '2026-11-29', '2026-12-01')]
+        self.assertEqual(list(activity.month_labels(weeks, [2, 66, 82], 94, 40)),
+                         [(2, 'Nov'), (54, 'Dec')])
+
     def test_query_matches_native_profile_window(self):
         with patch('generate_stats.fetch', return_value=snapshot()) as fetch:
             generate_stats.generate(self.root)
