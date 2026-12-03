@@ -64,7 +64,7 @@ def publish(root=ROOT):
             for key in COUNTS:
                 if type(counts.get(key)) is not int or counts[key] < 0:
                     raise ValueError('Invalid statistic: ' + key)
-            actual = [n.text for n in doc.iter(NS + 'text') if n.get('text-anchor') == 'end']
+            actual = [n.text for n in doc.iter(NS + 'text') if n.get('data-statistic') in COUNTS]
             if actual != [f'{counts[key]:,}' for key in COUNTS]:
                 raise ValueError('Statistics counts mismatch')
             days = [d for w in calendar['weeks'] for d in w['contributionDays']]

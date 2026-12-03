@@ -95,3 +95,7 @@ keeping intensity visible until the next loop. The calendar
 and statistics share the light and dark colors in scripts/activity.py. Reduced-motion
 readers get a static calendar. For a local refresh, generate a fresh raw Platane
 SVG at .generated/snake.svg before publishing, or run the complete GitHub workflow.
+
+## Public profile media
+
+The README uses raster artwork. The forest loop and its reduced-motion still are checked in. The refresh workflow renders the validated activity graphics into matching 880 × 224 PNG and animated WebP panels in both GitHub themes.

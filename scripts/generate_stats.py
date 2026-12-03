@@ -28,14 +28,14 @@ def generate(root=ROOT, result=None, now=None):
     days = [d for w in data['contributionCalendar']['weeks'] for d in w['contributionDays']]
     period = days[0]['date'] + ' — ' + days[-1]['date']
     total = data['contributionCalendar']['totalContributions']
-    body = '<rect x="1" y="1" width="210" height="157" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>'
-    body += f'<text x="14" y="25" font-size="16" font-weight="bold" fill="var(--text)">{total:,} contributions</text>'
+    body = '<rect x="2" y="2" width="876" height="220" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="3"/>'
+    body += f'<text x="30" y="53" font-size="36" font-weight="bold" fill="var(--text)">{total:,} contributions</text>'
     for i, (label, key) in enumerate(rows):
-        y = 51 + 20 * i
-        body += f'<text x="14" y="{y}" font-size="14" fill="var(--muted)">{label}</text>'
-        body += f'<text x="196" y="{y}" text-anchor="end" font-size="15" font-weight="bold" fill="var(--text)">{data[key]:,}</text>'
-    body += f'<text x="14" y="143" font-size="12" fill="var(--muted)">{period}</text>'
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="212" height="159" viewBox="0 0 212 159" role="img"><title>{escape(config["username"])} public GitHub activity</title><style>{CALENDAR_THEME}text{{font-family:Arial,Helvetica,sans-serif}}</style>{body}</svg>'
+        x = 32 + i * 214
+        body += f'<text x="{x}" y="102" font-size="23" fill="var(--muted)">{label}</text>'
+        body += f'<text x="{x}" y="151" data-statistic="{key}" font-size="40" font-weight="bold" fill="var(--text)">{data[key]:,}</text>'
+    body += f'<text x="32" y="199" font-size="23" fill="var(--muted)">{period}</text>'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img"><title>{escape(config["username"])} public GitHub activity</title><style>{CALENDAR_THEME}text{{font-family:Arial,Helvetica,sans-serif}}</style>{body}</svg>'
     out = root / '.generated'
     out.mkdir(exist_ok=True)
     (out/'stats.svg').write_text(svg,encoding='utf-8')
