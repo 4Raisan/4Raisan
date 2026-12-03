@@ -1,7 +1,7 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/header-mobile.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-static.svg">
-  <img src="assets/header.svg" alt="Rashen Anupama — Building and deploying software" width="100%">
+  <img src="assets/header.svg" alt="Rashen Anupama — Cloud and platform engineering above an emerald forest" width="100%">
 </picture>
 
 I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering.
@@ -10,28 +10,15 @@ I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and 
 
 ## 🚀 Featured projects
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/4Raisan/Luxora">Luxora</a></h3>
-<p>A home-concierge platform with separate booking flows for customers, providers and administrators. Its CI pipeline selects tests based on the files a change touches.</p>
-<p><img src="assets/badges/react.png" height="22" alt="React"> <img src="assets/badges/express.png" height="22" alt="Express"></p>
-<p><a href="https://luxora.bond">Visit Luxora ↗</a></p>
-</td>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/4Raisan/Quick-Drop-11">Quick Drop 11</a></h3>
-<p>Share text, images and PDFs between devices with a four-digit code. Downloads use signed links, and shared files expire after 11 hours.</p>
-<p><img src="assets/badges/node.png" height="22" alt="Node.js"> <img src="assets/badges/storage.png" height="22" alt="Supabase"></p>
-<p><a href="https://quickdrop11.vercel.app/">Try Quick Drop ↗</a></p>
-</td>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/4Raisan/CodeWeb">CodeWeb</a></h3>
-<p>Explore how files in a codebase connect. The interactive graph opens as a single HTML file that you can share or view offline.</p>
-<p><img src="assets/badges/js.png" height="22" alt="JavaScript"> <img src="assets/badges/browser.png" height="22" alt="Browser"></p>
-<p><a href="https://4raisan.github.io/CodeWeb/">Open CodeWeb ↗</a></p>
-</td>
-</tr>
-</table>
+<p>
+  <a href="https://luxora.bond"><img src="assets/projects/luxora.png" width="32%" alt="Explore Luxora, a home-services platform built with React and Express"></a>
+  <a href="https://quickdrop11.vercel.app/"><img src="assets/projects/quick-drop.png" width="32%" alt="Open Quick Drop 11, cross-device file sharing built with Node.js and Supabase"></a>
+  <a href="https://4raisan.github.io/CodeWeb/"><img src="assets/projects/codeweb.png" width="32%" alt="Explore CodeWeb, interactive code graphs in your browser"></a>
+</p>
+
+- [Luxora source](https://github.com/4Raisan/Luxora) · Role-based booking and CI that selects tests based on changed files.
+- [Quick Drop 11 source](https://github.com/4Raisan/Quick-Drop-11) · Four-digit sharing codes, signed downloads, and automatic 11-hour expiry.
+- [CodeWeb source](https://github.com/4Raisan/CodeWeb) · Interactive file relationships in a single HTML file you can share or open offline.
 
 <details>
 <summary>More projects</summary>
@@ -69,19 +56,13 @@ Floci merged my [DynamoDB billing fix](https://github.com/floci-io/floci/pull/79
 
 ## 🔥 GitHub activity
 
-<table>
-<tr>
-<td width="26%" valign="middle">
-  <img src="assets/stats.svg" alt="Contribution totals for commits, pull requests, issues and code reviews" width="188" align="middle">
-</td>
-<td width="74%" valign="middle">
+<p>
+  <img src="assets/stats.svg" width="19%" align="middle" alt="Contribution totals for commits, pull requests, issues and code reviews">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar.svg">
-    <img src="assets/snake.svg" alt="A violet snake moving across my GitHub contribution calendar" width="560" align="middle">
+    <img src="assets/snake.svg" width="79%" align="middle" alt="GitHub contribution calendar with a violet snake that dims each square it eats">
   </picture>
-</td>
-</tr>
-</table>
+</p>
 
 <sub>GitHub API snapshot · <!-- activity-date -->Updated 2026-12-04 03:51 Sri Lanka time (UTC+05:30)<!-- /activity-date --> · [Live GitHub calendar](https://github.com/users/4Raisan/contributions) · [Refresh details](MAINTENANCE.md)</sub>
 
