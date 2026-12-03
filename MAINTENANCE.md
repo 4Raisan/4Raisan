@@ -90,7 +90,8 @@ checks every dated cell against GitHub’s reported contribution level before pu
 If activity changes between the two fetches, the job stops before replacing the
 previous snapshot. Rerun the workflow to fetch both again.
 
-The snake moves over cells that retain their native GitHub greens. The calendar
+Each cell starts with its native GitHub green. The snake dims it when eaten,
+keeping intensity visible until the next loop. The calendar
 and statistics share the light and dark colors in scripts/activity.py. Reduced-motion
 readers get a static calendar. For a local refresh, generate a fresh raw Platane
 SVG at .generated/snake.svg before publishing, or run the complete GitHub workflow.

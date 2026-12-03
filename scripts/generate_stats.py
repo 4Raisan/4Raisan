@@ -28,7 +28,7 @@ def generate(root=ROOT, result=None, now=None):
     days = [d for w in data['contributionCalendar']['weeks'] for d in w['contributionDays']]
     period = days[0]['date'] + ' — ' + days[-1]['date']
     total = data['contributionCalendar']['totalContributions']
-    body = '<rect x="1" y="1" width="210" height="157" rx="10" fill="var(--surface)" stroke="var(--border)"/>'
+    body = '<rect x="1" y="1" width="210" height="157" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>'
     body += f'<text x="14" y="25" font-size="16" font-weight="bold" fill="var(--text)">{total:,} contributions</text>'
     for i, (label, key) in enumerate(rows):
         y = 51 + 20 * i
@@ -45,7 +45,7 @@ def generate(root=ROOT, result=None, now=None):
     weeks = calendar['weeks']
     colors = {level: f'var(--c{i})' for i, level in enumerate(LEVELS)}
     width = 36 + len(weeks)*14
-    body = f'<rect width="{width}" height="198" rx="14" fill="var(--surface)"/><text x="18" y="34" fill="var(--text)" font-size="18">{calendar["totalContributions"]:,} contributions</text>'
+    body = f'<rect x="2" y="2" width="{width-4}" height="194" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="3"/><text x="18" y="34" fill="var(--text)" font-size="18">{calendar["totalContributions"]:,} contributions</text>'
     columns = [18 + i * 14 for i in range(len(weeks))]
     for x, label in month_labels(weeks, columns, columns[-1] + 11, 31):
         body += f'<text x="{x}" y="60" fill="var(--muted)" font-size="12">{label}</text>'

@@ -67,9 +67,10 @@ class ActivityTests(unittest.TestCase):
         ns = '{http://www.w3.org/2000/svg}'
         old_styles = [n.text for n in ET.fromstring(raw).iter(ns + 'style')]
         new_styles = [n.text for n in ET.fromstring(published).iter(ns + 'style')]
-        self.assertTrue(all(style in new_styles for style in old_styles))
+        self.assertIn(old_styles[0].split(".s{", 1)[-1], new_styles[0])
         self.assertIn('Contributions', published)
-        self.assertTrue(any('.c{animation:none!important}' in style for style in new_styles))
+        self.assertIn('color-mix(in srgb, var(--c1) 32%, var(--ce))', published)
+        self.assertIn('@media(prefers-reduced-motion:reduce)', published)
         self.assertIn(activity.CALENDAR_THEME, published)
 
     def test_same_width_snake_with_stale_day_is_rejected(self):
