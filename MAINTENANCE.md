@@ -12,8 +12,8 @@ profile identity. Long header text may need layout adjustments in build_design.p
 
 The default timezone is Sri Lanka, UTC+05:30. Fixed offsets do not track daylight
 saving time. Contribution calendar dates are used exactly as GitHub returns them.
-The query requests the trailing 365 days through the end of the current local day, including
-activity GitHub has already processed today.
+The query uses GitHub’s default profile calendar window, the same one requested by
+the snake action. The timestamp shows when the snapshot was fetched in Sri Lanka.
 
 ## Local checks and artwork
 
@@ -85,15 +85,12 @@ published profile.
 
 ## Contribution snake
 
-The original Platane/snk action generates the snake using the original pinned
-revision and emerald palette. Its pathfinding animation is preserved, including
-the contribution collection bar. The publisher adds the original dark frame,
-year heading, and month labels. The profile displays the animated snake and uses the static calendar for
-reduced motion. The gold snake leaves a muted mint trail on each visited cell until the
-next loop. The publisher uses the original bite timing.
+The pinned Platane/snk action generates the route and collection bar. The publisher
+checks every dated cell against GitHub’s reported contribution level before publishing.
+If activity changes between the two fetches, the job stops before replacing the
+previous snapshot. Rerun the workflow to fetch both again.
 
-The action fetches its own GitHub contribution snapshot, so it may briefly differ
-from the statistics while GitHub processes activity. Local statistics generation
-does not generate a replacement snake. To publish locally, first obtain a fresh
-raw Platane SVG at .generated/snake.svg, or use the GitHub workflow for the full
-refresh. Keep the last published snake if upstream generation fails.
+The snake moves over cells that retain their native GitHub greens. The calendar
+and statistics share the light and dark colors in scripts/activity.py. Reduced-motion
+readers get a static calendar. For a local refresh, generate a fresh raw Platane
+SVG at .generated/snake.svg before publishing, or run the complete GitHub workflow.

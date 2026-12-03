@@ -12,6 +12,15 @@ COUNTS = ('totalCommitContributions', 'totalPullRequestContributions',
           'totalIssueContributions', 'totalPullRequestReviewContributions')
 LEVELS = ('NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE')
 
+# GitHub's default contribution colors in the light and dark themes.
+CALENDAR_THEME = """
+:root{--surface:#ffffff;--border:#d1d9e0;--text:#1f2328;--muted:#59636e;
+--ce:#eff2f5;--c0:#eff2f5;--c1:#aceebb;--c2:#4ac26b;--c3:#2da44e;--c4:#116329;--cs:#6639ba}
+@media(prefers-color-scheme:dark){:root{--surface:#0d1117;--border:#3d444d;--text:#f0f6fc;--muted:#9198a1;
+--ce:#151b23;--c0:#151b23;--c1:#033a16;--c2:#196c2e;--c3:#2ea043;--c4:#56d364;--cs:#d2a8ff}}
+"""
+
+
 def load_config():
     config = json.loads((ROOT / 'profile.json').read_text(encoding='utf-8'))
     config['timezone'] = timezone(timedelta(minutes=config['timezone_offset_minutes']))

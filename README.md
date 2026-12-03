@@ -62,18 +62,16 @@ Floci merged my [DynamoDB billing fix](https://github.com/floci-io/floci/pull/79
 
 ## 🔥 GitHub activity
 
-<p align="center">
-  <img src="assets/stats.svg" alt="Public GitHub activity statistics for 4Raisan" width="550" align="middle">
-</p>
 <p>
+  <img src="assets/stats.svg" alt="Contribution totals for commits, pull requests, issues and code reviews" width="188" align="middle">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar.svg">
-    <img src="assets/snake.svg" alt="GitHub contribution calendar with an gold snake and a muted mint trail" width="100%" align="middle">
+    <img src="assets/snake.svg" alt="A violet snake moving across my GitHub contribution calendar" width="560" align="middle">
   </picture>
 </p>
+
+<sub>GitHub API snapshot · <!-- activity-date -->Updated 2026-12-03 22:01 Sri Lanka time (UTC+05:30)<!-- /activity-date --> · [Live GitHub calendar](https://github.com/users/4Raisan/contributions) · [Refresh details](MAINTENANCE.md)</sub>
 
 ## Connect
 
 [<img src="assets/badges/email.png" height="24" alt="Email me">](mailto:mn4raisan@gmail.com) [<img src="assets/badges/repos.png" height="24" alt="Browse my GitHub repositories">](https://github.com/4Raisan?tab=repositories)
-
-<sub><!-- activity-date -->Updated 2026-12-03 12:47 Sri Lanka time (UTC+05:30)<!-- /activity-date --> · [Profile maintenance](MAINTENANCE.md)</sub>

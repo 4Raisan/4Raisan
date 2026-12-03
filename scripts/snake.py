@@ -1,23 +1,28 @@
-"""Validate and frame the original Platane/snk SVG and make eaten cells glow."""
+"""Validate and frame the original Platane/snk SVG against the GitHub calendar."""
 import re
 from calendar import month_abbr
 import xml.etree.ElementTree as ET
+from activity import LEVELS, CALENDAR_THEME
 
 
-def glow_styles(source, cells):
-    # Reuse Platane's bite timing and override only the contribution keyframes.
-    bites = {name: (before, color, after) for name, before, color, after in re.findall(
-        r'@keyframes (c[0-9a-z]+)\{([\d.]+)%\{fill:(var\(--c[1-4]\))\}'
-        r'([\d.]+)%,100%\{fill:var\(--ce\)\}\}', source)}
-    cell_names = {name for cell in cells for name in cell.get('class', '').split() if name != 'c'}
-    if not cell_names <= bites.keys():
-        raise ValueError('Missing bite timing for contribution cells')
-    rules = []
-    for name in sorted(cell_names):
-        before, color, after = bites[name]
-        rules.append(f'@keyframes {name}{{0%,{before}%{{fill:{color}}}'
-                     f'{after}%,100%{{fill:#598775}}}}')
-    return ''.join(rules)
+def validate_cells(source, cells, weeks):
+    # The pinned Platane renderer uses a 16px grid and one CSS class per occupied cell.
+    levels = dict(re.findall(r'\.c\.(c[0-9a-z]+)\{fill:var\(--c([1-4])\)', source))
+    actual = {}
+    for cell in cells:
+        x, y = int(cell.attrib['x']), int(cell.attrib['y'])
+        position = ((x - 2) // 16, (y - 2) // 16)
+        classes = cell.attrib['class'].split()
+        level = 0 if classes == ['c'] else int(levels.get(classes[-1], -1))
+        if (x - 2) % 16 or (y - 2) % 16 or position in actual or level < 0:
+            raise ValueError('Invalid snake cell')
+        actual[position] = level
+    for x, week in enumerate(weeks):
+        for day in week['contributionDays']:
+            if actual.pop((x, day['weekday']), None) != LEVELS.index(day['contributionLevel']):
+                raise ValueError('Snake and calendar differ on ' + day['date'])
+    if any(actual.values()):
+        raise ValueError('Snake has activity outside the calendar')
 
 
 def prepare(source, calendar):
@@ -32,10 +37,11 @@ def prepare(source, calendar):
     columns = sorted({float(n.attrib['x']) for n in cells})
     if len(columns) != len(weeks):
         raise ValueError('Snake and calendar dates do not match; preserving previous assets')
+    validate_cells(source, cells, weeks)
     first = weeks[0]['contributionDays'][0]['date']
     last = weeks[-1]['contributionDays'][-1]['date']
     years = first[:4] if first[:4] == last[:4] else first[:4] + '–' + last[:4]
-    labels = f'<g font-family="Arial,Helvetica,sans-serif"><text x="2" y="-42" fill="#A7CDBB" font-size="18">Contributions · {years}</text>'
+    labels = f'<g font-family="Arial,Helvetica,sans-serif"><text x="2" y="-42" fill="var(--text)" font-size="18">Contributions · {years}</text>'
     previous_month = None
     for column, week in zip(columns, weeks):
         # A month starts at the column containing its first day, as on GitHub.
@@ -49,7 +55,7 @@ def prepare(source, calendar):
             short_first_month = column == columns[0] and any(
                 day['date'].endswith('-01') for day in next_week)
             if not short_first_month and column <= columns[-1] - 28:
-                labels += f'<text x="{column:g}" y="-10" fill="#A5AEA8" font-size="16">{month_abbr[int(date[5:7])]}</text>'
+                labels += f'<text x="{column:g}" y="-10" fill="var(--muted)" font-size="16">{month_abbr[int(date[5:7])]}</text>'
             previous_month = month
     labels += '</g>'
     x, y, width, height = map(float, doc.attrib['viewBox'].split())
@@ -57,9 +63,11 @@ def prepare(source, calendar):
     height += 32
     source = re.sub(r'viewBox="[^"]+"', f'viewBox="{x:g} {y:g} {width:g} {height:g}"', source, count=1)
     source = re.sub(r'height="[^"]+"', f'height="{height:g}"', source, count=1)
-    background = f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" rx="14" fill="#090B0A"/>'
+    background = f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" rx="14" fill="var(--surface)"/>'
     end = source.index('>') + 1
     source = source[:end] + background + source[end:]
-    source = source.replace('</svg>', labels + '<style>' + glow_styles(source, cells) + '@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style></svg>')
+    # Keep each day's intensity visible while the snake and collection bar animate.
+    style = CALENDAR_THEME + '.c{animation:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}'
+    source = source.replace('</svg>', labels + '<style>' + style + '</style></svg>')
     ET.fromstring(source)
     return source

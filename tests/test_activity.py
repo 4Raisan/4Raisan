@@ -43,7 +43,9 @@ class ActivityTests(unittest.TestCase):
         for cell in cells:
             if float(cell.attrib['x']) != first:
                 doc.remove(cell)
-        next(cell for cell in cells if float(cell.attrib["x"]) == first).set("class", "c c0")
+            else:
+                row = (int(cell.attrib['y']) - 2) // 16
+                cell.set('class', {3: 'c c0', 4: 'c ca'}.get(row, 'c'))
         # Preserve CSS and original snake segments, limiting the calendar to one week.
         raw = ET.tostring(doc, encoding='unicode').replace('ns0:', '').replace(':ns0', '')
         (self.root / '.generated/snake.svg').write_text(raw)
@@ -67,13 +69,16 @@ class ActivityTests(unittest.TestCase):
         new_styles = [n.text for n in ET.fromstring(published).iter(ns + 'style')]
         self.assertTrue(all(style in new_styles for style in old_styles))
         self.assertIn('Contributions', published)
-        glow_style = next(style for style in new_styles if '#598775' in style)
-        self.assertNotIn('drop-shadow', glow_style)
-        for node in ET.fromstring(raw):
-            classes = node.get('class', '').split()
-            if len(classes) == 2 and classes[0] == 'c':
-                self.assertIn('@keyframes ' + classes[1] + '{', glow_style)
-        self.assertNotIn('fill:var(--ce)', glow_style)
+        self.assertTrue(any('.c{animation:none!important}' in style for style in new_styles))
+        self.assertIn(activity.CALENDAR_THEME, published)
+
+    def test_same_width_snake_with_stale_day_is_rejected(self):
+        path = self.root / '.generated/snake.svg'
+        path.write_text(path.read_text().replace('class="c ca"', 'class="c c0"'))
+        before = self.originals()
+        with self.assertRaisesRegex(ValueError, '2024-02-29'):
+            publish_activity.publish(self.root)
+        self.assertEqual(before, self.originals())
 
     def test_tampered_snake_does_not_publish(self):
         before = self.originals()
@@ -170,15 +175,12 @@ class ActivityTests(unittest.TestCase):
             activity.fetch('query', {}, opener, lambda _: None)
         self.assertEqual(opener.call_count, 4)
 
-    def test_query_window_never_exceeds_365_days(self):
-        now = datetime(2024, 3, 1, tzinfo=timezone.utc)
+    def test_query_matches_native_profile_window(self):
         with patch('generate_stats.fetch', return_value=snapshot()) as fetch:
-            generate_stats.generate(self.root, now=now)
-        variables = fetch.call_args.args[1]
-        start = datetime.fromisoformat(variables['from'])
-        end = datetime.fromisoformat(variables['to'])
-        self.assertEqual((end - start).days, 365)
-        self.assertEqual(end, now.replace(hour=23, minute=59, second=59))
+            generate_stats.generate(self.root)
+        query, variables = fetch.call_args.args
+        self.assertIn('contributionsCollection {', query)
+        self.assertEqual(variables, {'login': activity.load_config()['username']})
 
 
 if __name__ == '__main__':
