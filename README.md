@@ -1,16 +1,16 @@
 <img src="assets/forest-sunrise.svg" alt="Rashen Anupama · Cloud and Platform Engineering · sunrise over a pine forest" width="100%">
 
-I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering.
-
-**2028 graduate job search** · Cloud infrastructure and platform engineering roles.
+> 🌱 **Hi, I’m Rashen.** I’m an IT undergraduate at SLTC in Sri Lanka. I build and deploy web apps and developer tools, with a focus on cloud infrastructure and platform engineering.
+>
+> 🎓 **2028 graduate job search** · Cloud infrastructure and platform engineering
 
 ## 🚀 Featured projects
 
-| [Luxora](https://github.com/4Raisan/Luxora) | [Quick Drop 11](https://github.com/4Raisan/Quick-Drop-11) | [CodeWeb](https://github.com/4Raisan/CodeWeb) |
+| 🏡 **Luxora** | ⚡ **Quick Drop 11** | 🕸️ **CodeWeb** |
 | :--- | :--- | :--- |
-| Book home services through role-specific customer and provider flows. CI selects tests from changed files. | Send files between devices using a four-digit code. Signed downloads expire after 11 hours. | Explore file relationships in a codebase. Share the interactive graph as one offline HTML file. |
-| React · Express | Node.js · Supabase | JavaScript · Browser |
-| [Visit Luxora ↗](https://luxora.bond) | [Try Quick Drop ↗](https://quickdrop11.vercel.app/) | [Open CodeWeb ↗](https://4raisan.github.io/CodeWeb/) |
+| **Book home services** through customer and provider flows. CI selects tests based on changed files. | **Share files across devices** with a four-digit code. Signed downloads expire after 11 hours. | **Explore how a codebase fits together.** Share the interactive file graph as one offline HTML file. |
+| `React` `Express` | `Node.js` `Supabase` | `JavaScript` `Browser` |
+| [▶ Try it](https://luxora.bond) · [Source](https://github.com/4Raisan/Luxora) | [▶ Try it](https://quickdrop11.vercel.app/) · [Source](https://github.com/4Raisan/Quick-Drop-11) | [▶ Try it](https://4raisan.github.io/CodeWeb/) · [Source](https://github.com/4Raisan/CodeWeb) |
 
 <details>
 <summary>More projects</summary>
