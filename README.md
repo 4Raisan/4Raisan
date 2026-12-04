@@ -1,8 +1,13 @@
 <img src="assets/forest-sunrise.svg" alt="Rashen Anupama · Cloud and Platform Engineering · sunrise over a pine forest" width="100%">
 
-> 🌱 **Hi, I’m Rashen.** I’m an IT undergraduate at SLTC in Sri Lanka. I build and deploy web apps and developer tools, with a focus on cloud infrastructure and platform engineering.
->
-> 🎓 **2028 graduate job search** · Cloud infrastructure and platform engineering
+SLTC Cloud Computing undergraduate focused on cloud infrastructure and platform engineering.
+
+<sub>Seeking a Cloud/DevOps internship from January 2028.</sub>
+
+## Cloud engineering
+
+- **Floci AWS emulator** · I fixed ECS so it creates and reports the first task set for CodeDeploy services, and fixed CloudFormation so it honors on-demand billing for DynamoDB tables. [Merged ECS fix](https://github.com/floci-io/floci/pull/8464) · [Merged DynamoDB fix](https://github.com/floci-io/floci/pull/7931)
+- **Luxora** · I added Terraform for Cloud Run services and scheduled jobs, plus CI checks that validate the Terraform and Docker Compose configuration. [Implementation commit](https://github.com/4Raisan/Luxora/commit/16847ad)
 
 ## 🚀 Featured projects
 
@@ -31,8 +36,6 @@
 - **Delivery** · Docker, GitHub Actions, Vercel, Git
 
 ## 🌱 Open source
-
-Floci merged my [DynamoDB billing fix](https://github.com/floci-io/floci/pull/7931). It makes CloudFormation honor on-demand billing when creating a DynamoDB table.
 
 - **More Floci contributions** · [CloudFormation tags](https://github.com/floci-io/floci/pull/7383) · [S3 pagination](https://github.com/floci-io/floci/pull/6981)
 - **xerj** · [Console range validation](https://github.com/xerj-org/xerj/pull/2607)
