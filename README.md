@@ -2,11 +2,13 @@
 
 SLTC Cloud Computing undergraduate focused on cloud infrastructure and platform engineering.
 
-<sub>Seeking a Cloud/DevOps internship from January 2028.</sub>
+Seeking a Cloud/DevOps internship from **January 2028**.
 
 ## Cloud engineering
 
-- **Floci AWS emulator** · I fixed ECS so it creates and reports the first task set for CodeDeploy services, and fixed CloudFormation so it honors on-demand billing for DynamoDB tables. [Merged ECS fix](https://github.com/floci-io/floci/pull/8464) · [Merged DynamoDB fix](https://github.com/floci-io/floci/pull/7931)
+- **Floci · AWS emulator**
+  - [ECS creates the initial CodeDeploy task set](https://github.com/floci-io/floci/pull/8464) · I fixed service creation and reporting so the primary task set appears.
+  - [CloudFormation honors DynamoDB on-demand billing](https://github.com/floci-io/floci/pull/7931) · I fixed table creation so it keeps the requested billing mode.
 - **Luxora** · I added Terraform for Cloud Run services and scheduled jobs, plus CI checks that validate the Terraform and Docker Compose configuration. [Implementation commit](https://github.com/4Raisan/Luxora/commit/16847ad)
 
 ## 🚀 Featured projects
