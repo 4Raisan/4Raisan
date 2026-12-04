@@ -35,7 +35,7 @@ Seeking a Cloud/DevOps internship from **January 2028**.
 
 - **Languages** · Python, Java, JavaScript, TypeScript, PowerShell, SQL
 - **Applications & data** · React, Next.js, Node.js, Express, Prisma, PostgreSQL, Supabase
-- **Delivery** · Docker, GitHub Actions, Vercel, Git
+- **Delivery** · Docker, GitHub Actions, Terraform, Google Cloud Run, Vercel, Git
 
 ## 🌱 Open source
 
