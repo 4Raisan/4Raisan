@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/forest-still.webp">
-  <img src="assets/forest-loop.webp" alt="Rashen Anupama · Cloud and Platform Engineering · mist drifting above a pine forest" width="100%">
-</picture>
+<img src="assets/forest-sunrise.svg" alt="Rashen Anupama · Cloud and Platform Engineering · sunrise over a pine forest" width="100%">
 
 I’m **Rashen Anupama**, an IT undergraduate at SLTC in Sri Lanka. I build and deploy web applications and developer tools, with a focus on cloud infrastructure and platform engineering.
 
