@@ -23,7 +23,7 @@ Run from the repository root:
 python -m unittest discover -s tests -v
 ```
 
-The published banner files are assets/forest-loop.webp and assets/forest-still.webp.
+The published banner files are assets/forest-sunrise.svg.
 Tool icons are checked in; their source and license are in assets/SOURCES.md.
 
 ## Refresh activity locally
@@ -89,12 +89,12 @@ checks every dated cell against GitHub’s reported contribution level before pu
 If activity changes between the two fetches, the job stops before replacing the
 previous snapshot. Rerun the workflow to fetch both again.
 
-Each cell starts with its native GitHub green. The snake dims it when eaten,
-keeping intensity visible until the next loop. The calendar
+Each cell starts with its native GitHub green. Every eaten cell glows the same
+bright green until the next loop, regardless of its contribution count. The calendar
 and statistics share the light and dark colors in scripts/activity.py. Reduced-motion
 readers get a static calendar. For a local refresh, generate a fresh raw Platane
 SVG at .generated/snake.svg before publishing, or run the complete GitHub workflow.
 
 ## Public profile media
 
-The README uses raster artwork. The forest loop and its reduced-motion still are checked in. The refresh workflow renders the validated activity graphics into a 220 × 224 stats panel and 880 × 224 calendar panels in both GitHub themes.
+The activity panels use raster artwork. The supplied forest SVG includes its own reduced-motion scene. The refresh workflow renders the validated activity graphics into a 220 × 224 stats panel and 880 × 224 calendar panels in both GitHub themes.

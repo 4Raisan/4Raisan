@@ -69,7 +69,7 @@ class ActivityTests(unittest.TestCase):
         new_styles = [n.text for n in ET.fromstring(published).iter(ns + 'style')]
         self.assertIn(old_styles[0].split(".s{", 1)[-1], new_styles[0])
         self.assertIn('Contributions', published)
-        self.assertIn('color-mix(in srgb, var(--c1) 32%, var(--ce))', published)
+        self.assertIn('#63f78b;stroke:#a5ffbd', published)
         self.assertIn('@media(prefers-reduced-motion:reduce)', published)
         self.assertIn(activity.CALENDAR_THEME, published)
 

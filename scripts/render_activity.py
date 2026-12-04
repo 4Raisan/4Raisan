@@ -25,7 +25,7 @@ def render(page, theme):
             return Math.round(framesToSeek[0].effect.getTiming().duration);
         }""")
         frames = []
-        step = 200
+        step = 50
         for t in range(0, duration, step):
             page.evaluate("t => framesToSeek.forEach(a => a.currentTime=t)", t)
             with Image.open(BytesIO(page.screenshot(omit_background=True))) as frame:

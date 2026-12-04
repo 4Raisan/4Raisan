@@ -52,10 +52,10 @@ def prepare(source, calendar):
     background = f'<rect x="{x+2:g}" y="{y+2:g}" width="{width-4:g}" height="{height-4:g}" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="3"/>'
     end = source.index('>') + 1
     source = source[:end] + background + source[end:]
-    # Use the upstream bite timing, then dim each cell without losing its level.
+    # Use the upstream bite timing, then give every eaten square the same glow.
     source = re.sub(
         r'(@keyframes c[0-9a-z]+\{[\d.]+%\{fill:(var\(--c[1-4]\))\}[\d.]+%,100%\{fill:)var\(--ce\)',
-        r'\1color-mix(in srgb, \2 32%, var(--ce))',
+        r'\1#63f78b;stroke:#a5ffbd;stroke-width:1.4px;filter:drop-shadow(0 0 2px #29c957)',
         source,
     )
     style = CALENDAR_THEME + '@media(prefers-reduced-motion:reduce){*{animation:none!important}}'
