@@ -62,6 +62,36 @@ class ActivityTests(unittest.TestCase):
         self.assertIn('**3 contributions** · 2024-02-28 to 2024-03-01', readme)
         self.assertIn('3 commits · 2 pull requests · 1 issue · 0 code reviews', readme)
 
+    def test_new_fetch_time_alone_does_not_rewrite_snapshot(self):
+        publish_activity.publish(self.root)
+        before = self.originals()
+        generate_stats.generate(self.root, snapshot(), datetime(2024, 3, 1, 6))
+        with patch('publish_activity.atomic_write') as write:
+            publish_activity.publish(self.root)
+            write.assert_not_called()
+        self.assertEqual(before, self.originals())
+
+    def test_backdated_change_updates_calendar_even_with_same_total_and_levels(self):
+        publish_activity.publish(self.root)
+        result = snapshot()
+        calendar = result['data']['user']['contributionsCollection']['contributionCalendar']
+        days = calendar['weeks'][0]['contributionDays']
+        days[0]['contributionCount'], days[1]['contributionCount'] = 2, 1
+        generate_stats.generate(self.root, result, datetime(2024, 3, 1, 6))
+        publish_activity.publish(self.root)
+        self.assertIn('2024-02-28: 2 contributions', (self.root / 'assets/calendar.svg').read_text())
+        self.assertIn('Updated 2024-03-01 06:00', (self.root / 'README.md').read_text())
+
+    def test_category_change_without_new_cells_updates_readme(self):
+        publish_activity.publish(self.root)
+        result = snapshot()
+        result['data']['user']['contributionsCollection']['totalIssueContributions'] = 2
+        generate_stats.generate(self.root, result, datetime(2024, 3, 1, 6))
+        publish_activity.publish(self.root)
+        readme = (self.root / 'README.md').read_text()
+        self.assertIn('2 issues', readme)
+        self.assertIn('Updated 2024-03-01 06:00', readme)
+
     def test_original_snake_animation_is_preserved(self):
         raw = (self.root / '.generated/snake.svg').read_text()
         publish_activity.publish(self.root)

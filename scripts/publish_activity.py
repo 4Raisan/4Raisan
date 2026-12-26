@@ -76,13 +76,19 @@ def publish(root=ROOT):
                             (root / 'README.md').read_text(encoding='utf-8'), flags=re.DOTALL)
     if count != 1:
         raise ValueError('Expected one activity summary')
-    readme, count = re.subn(r'<!-- activity-date -->.*?<!-- /activity-date -->',
-                          lambda _: '<!-- activity-date -->Updated ' + calendar['refreshedAt'] + '<!-- /activity-date -->',
-                          readme)
+    dated_readme, count = re.subn(
+        r'<!-- activity-date -->.*?<!-- /activity-date -->',
+        lambda _: '<!-- activity-date -->Updated ' + calendar['refreshedAt'] + '<!-- /activity-date -->',
+        readme)
     if count != 1:
         raise ValueError('Expected one date marker')
     staged['README.md'] = readme
     backup = {name: (root / name).read_text(encoding='utf-8') if (root / name).exists() else None for name in staged}
+    # Compare the entire calendar, including historical days, before advancing the timestamp.
+    if staged == backup:
+        print('Activity unchanged; keeping the previous snapshot timestamp.')
+        return
+    staged['README.md'] = dated_readme
     journal = root / '.generated/publish-backup.json'
     atomic_write(journal, json.dumps(backup))
     try:

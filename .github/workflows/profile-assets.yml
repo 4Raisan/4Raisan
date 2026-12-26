@@ -4,6 +4,7 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/profile-assets.yml'
       - 'scripts/**'
@@ -16,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -47,5 +49,5 @@ jobs:
           git add assets/calendar.svg assets/snake.svg README.md
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public profile activity"
-            git push
+            git push origin HEAD:refs/heads/main
           fi
