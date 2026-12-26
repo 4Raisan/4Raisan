@@ -1,46 +1,45 @@
-<img src="assets/forest-sunrise.svg" alt="Rashen Anupama · Cloud and Platform Engineering · sunrise over a pine forest" width="100%">
+<img src="assets/forest-sunrise.svg" alt="Rashen Anupama · Cloud &amp; Platform Engineering · sunrise over a pine forest" width="100%">
 
-SLTC Cloud Computing undergraduate focused on cloud infrastructure and platform engineering.
+I’m Rashen, a Cloud Computing undergraduate at SLTC. I work on cloud infrastructure and platform engineering.
 
-Seeking a Cloud/DevOps internship from **January 2028**.
+**Seeking a Cloud/DevOps internship from January 2028.** [Email me](mailto:mn4raisan@gmail.com) · [Browse my repositories](https://github.com/4Raisan?tab=repositories)
 
-## Cloud engineering
+## Merged open-source work
 
-- **Floci · AWS emulator**
-  - [ECS creates the initial CodeDeploy task set](https://github.com/floci-io/floci/pull/8464) · I fixed service creation and reporting so the primary task set appears.
-  - [CloudFormation honors DynamoDB on-demand billing](https://github.com/floci-io/floci/pull/7931) · I fixed table creation so it keeps the requested billing mode.
-- **Luxora** · I added Terraform for Cloud Run services and scheduled jobs, plus CI checks that validate the Terraform and Docker Compose configuration. [Implementation commit](https://github.com/4Raisan/Luxora/commit/16847ad)
+In **Floci**, an AWS emulator, I fixed four differences from AWS behavior:
 
-## 🚀 Featured projects
+- [ECS now creates and reports the primary task set](https://github.com/floci-io/floci/pull/8464) when a service uses CodeDeploy.
+- [CloudFormation preserves on-demand billing](https://github.com/floci-io/floci/pull/7931) when creating DynamoDB tables and [passes tags to nested stacks](https://github.com/floci-io/floci/pull/7383).
+- [S3 paginates multipart upload listings](https://github.com/floci-io/floci/pull/6981).
 
-| 🏡 **Luxora** | ⚡ **Quick Drop 11** | 🕸️ **CodeWeb** |
-| :--- | :--- | :--- |
-| **Book home services** through customer and provider flows. CI selects tests based on changed files. | **Share files across devices** with a four-digit code. Signed downloads expire after 11 hours. | **Explore how a codebase fits together.** Share the interactive file graph as one offline HTML file. |
-| `React` `Express` | `Node.js` `Supabase` | `JavaScript` `Browser` |
-| [▶ Try it](https://luxora.bond) · [Source](https://github.com/4Raisan/Luxora) | [▶ Try it](https://quickdrop11.vercel.app/) · [Source](https://github.com/4Raisan/Quick-Drop-11) | [▶ Try it](https://4raisan.github.io/CodeWeb/) · [Source](https://github.com/4Raisan/CodeWeb) |
+In **xerj**, I fixed the console to [reject incomplete range comparisons](https://github.com/xerj-org/xerj/pull/2607).
+
+## Featured projects
+
+**[Luxora](https://github.com/4Raisan/Luxora)** · [Try the home services marketplace](https://luxora.bond)<br>
+I added [Terraform for Cloud Run services and scheduled jobs](https://github.com/4Raisan/Luxora/commit/16847ad), plus CI checks for Terraform and Docker Compose.
+
+**[Quick Drop 11](https://github.com/4Raisan/Quick-Drop-11)** · [Try file sharing](https://quickdrop11.vercel.app/)<br>
+Share text, images and PDFs across devices with a four-digit code. Downloads expire after 11 hours.
+
+**[CodeWeb](https://github.com/4Raisan/CodeWeb)** · [Explore a codebase](https://4raisan.github.io/CodeWeb/)<br>
+Turn a codebase into an interactive file graph you can share as one offline HTML file.
 
 <details>
 <summary>More projects</summary>
 
-| Project | What it is |
-| --- | --- |
-| [OmniView](https://github.com/4Raisan/OmniView) | Offline desktop viewer for PDFs, documents, spreadsheets and media, released for Windows, Linux and macOS |
-| [NetCroc](https://github.com/4Raisan/NetCroc) | Desktop network monitor with live speeds, usage history and optional VPN tools |
-| [YakKeeper](https://github.com/4Raisan/YakKeeper) | Project discovery and collaboration hub with GitHub sign-in and team task boards |
-| [Sprinkle](https://github.com/4Raisan/Sprinkle) | Car wash marketplace MVP on Next.js, Prisma and Neon PostgreSQL |
+- [OmniView](https://github.com/4Raisan/OmniView) · Offline document and media viewer for Windows, Linux and macOS.
+- [NetCroc](https://github.com/4Raisan/NetCroc) · Desktop network monitor with live speeds and usage history.
+- [YakKeeper](https://github.com/4Raisan/YakKeeper) · Project discovery and team task boards with GitHub sign-in.
+- [Sprinkle](https://github.com/4Raisan/Sprinkle) · Car wash marketplace built with Next.js, Prisma and Neon PostgreSQL.
 
 </details>
 
-## 🧰 Toolbox
+## Tools I use
 
+- **Infrastructure & delivery** · Terraform, Google Cloud Run, Docker, GitHub Actions, Git, Vercel
 - **Languages** · Python, Java, JavaScript, TypeScript, PowerShell, SQL
 - **Applications & data** · React, Next.js, Node.js, Express, Prisma, PostgreSQL, Supabase
-- **Delivery** · Docker, GitHub Actions, Terraform, Google Cloud Run, Vercel, Git
-
-## 🌱 Open source
-
-- **More Floci contributions** · [CloudFormation tags](https://github.com/floci-io/floci/pull/7383) · [S3 pagination](https://github.com/floci-io/floci/pull/6981)
-- **xerj** · [Console range validation](https://github.com/xerj-org/xerj/pull/2607)
 
 ## 🔥 GitHub activity
 
@@ -50,7 +49,3 @@ Seeking a Cloud/DevOps internship from **January 2028**.
 </p>
 
 <sub>GitHub API snapshot · <!-- activity-date -->Updated 2026-12-28 11:59 Sri Lanka time (UTC+05:30)<!-- /activity-date --> · [Live GitHub calendar](https://github.com/users/4Raisan/contributions) · [Refresh details](MAINTENANCE.md)</sub>
-
-## Connect
-
-[<img src="assets/badges/email.png" height="24" alt="Email me">](mailto:mn4raisan@gmail.com) [<img src="assets/badges/repos.png" height="24" alt="Browse my GitHub repositories">](https://github.com/4Raisan?tab=repositories)
