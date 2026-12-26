@@ -41,11 +41,17 @@ Turn a codebase into an interactive file graph you can share as one offline HTML
 - **Languages** · Python, Java, JavaScript, TypeScript, PowerShell, SQL
 - **Applications & data** · React, Next.js, Node.js, Express, Prisma, PostgreSQL, Supabase
 
-## 🔥 GitHub activity
+## GitHub activity
 
-<p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-stats-compact-dark.png"><img src="assets/activity-stats-compact-light.png" width="19.5%" align="middle" alt="Contribution statistics"></picture>
-  <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/activity-calendar-dark.png"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity-calendar-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-snake-dark.webp"><img src="assets/activity-snake-light.webp" width="78%" align="middle" alt="Light blue snake on the GitHub contribution calendar"></picture>
-</p>
+<!-- activity-summary -->
+**2,860 contributions** · 2025-12-28 to 2026-12-28
+
+2,681 commits · 99 pull requests · 10 issues · 2 code reviews
+<!-- /activity-summary -->
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/calendar.svg">
+  <img src="assets/snake.svg" width="100%" alt="Green snake highlighting active days on my GitHub contribution calendar">
+</picture>
 
 <sub>GitHub API snapshot · <!-- activity-date -->Updated 2026-12-28 11:59 Sri Lanka time (UTC+05:30)<!-- /activity-date --> · [Live GitHub calendar](https://github.com/users/4Raisan/contributions) · [Refresh details](MAINTENANCE.md)</sub>

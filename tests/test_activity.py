@@ -32,9 +32,10 @@ class ActivityTests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
         (self.root / 'assets').mkdir()
-        (self.root / 'README.md').write_text('<!-- activity-date -->old<!-- /activity-date -->', encoding='utf-8')
-        for name in ('stats.svg', 'calendar.svg'):
-            (self.root / 'assets' / name).write_text('old ' + name, encoding='utf-8')
+        (self.root / 'README.md').write_text(
+            '<!-- activity-summary -->old<!-- /activity-summary -->\n'
+            '<!-- activity-date -->old<!-- /activity-date -->', encoding='utf-8')
+        (self.root / 'assets/calendar.svg').write_text('old calendar', encoding='utf-8')
         generate_stats.generate(self.root, snapshot(), datetime(2024, 3, 1, tzinfo=timezone.utc))
         fixture = Path(__file__).parent / 'fixtures/original-snake.svg'
         doc = ET.fromstring(fixture.read_text())
@@ -57,7 +58,9 @@ class ActivityTests(unittest.TestCase):
     def test_generate_publish_leap_day(self):
         publish_activity.publish(self.root)
         self.assertIn('2024-02-29: 2 contributions', (self.root / 'assets/calendar.svg').read_text())
-        self.assertIn('2024-03-01', (self.root / 'README.md').read_text())
+        readme = (self.root / 'README.md').read_text()
+        self.assertIn('**3 contributions** · 2024-02-28 to 2024-03-01', readme)
+        self.assertIn('3 commits · 2 pull requests · 1 issue · 0 code reviews', readme)
 
     def test_original_snake_animation_is_preserved(self):
         raw = (self.root / '.generated/snake.svg').read_text()
@@ -104,14 +107,23 @@ class ActivityTests(unittest.TestCase):
 
     def test_invalid_statistics_leave_published_files_unchanged(self):
         before = self.originals()
-        p = self.root / '.generated/stats.svg'
-        p.write_text(p.read_text().replace('>3</text>', '>999</text>'))
-        with self.assertRaisesRegex(ValueError, 'Statistics counts'):
+        p = self.root / '.generated/calendar.json'
+        calendar = json.loads(p.read_text())
+        calendar['statistics']['totalCommitContributions'] = -1
+        p.write_text(json.dumps(calendar))
+        with self.assertRaisesRegex(ValueError, 'Invalid statistic'):
+            publish_activity.publish(self.root)
+        self.assertEqual(before, self.originals())
+
+    def test_invalid_summary_leaves_files_unchanged(self):
+        (self.root / 'README.md').write_text('<!-- activity-date -->old<!-- /activity-date -->')
+        before = self.originals()
+        with self.assertRaisesRegex(ValueError, 'summary'):
             publish_activity.publish(self.root)
         self.assertEqual(before, self.originals())
 
     def test_invalid_marker_leaves_files_unchanged(self):
-        (self.root / 'README.md').write_text('No marker')
+        (self.root / 'README.md').write_text('<!-- activity-summary --><!-- /activity-summary -->')
         before = self.originals()
         with self.assertRaisesRegex(ValueError, 'date marker'):
             publish_activity.publish(self.root)
@@ -136,7 +148,7 @@ class ActivityTests(unittest.TestCase):
         before = self.originals()
         backup = {str(p.relative_to(self.root)): p.read_text() for p in before}
         (self.root / '.generated/publish-backup.json').write_text(json.dumps(backup))
-        (self.root / 'assets/stats.svg').write_text('interrupted write')
+        (self.root / 'assets/calendar.svg').write_text('interrupted write')
         publish_activity.recover(self.root)
         self.assertEqual(before, self.originals())
 

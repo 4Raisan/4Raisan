@@ -40,13 +40,14 @@ def prepare(source, calendar):
     first = weeks[0]['contributionDays'][0]['date']
     last = weeks[-1]['contributionDays'][-1]['date']
     years = first[:4] if first[:4] == last[:4] else first[:4] + '–' + last[:4]
-    labels = f'<g font-family="Arial,Helvetica,sans-serif"><text x="2" y="-42" fill="var(--text)" font-size="18">Contributions · {years}</text>'
+    # Leave the exit lane above the first row clear of the month labels.
+    labels = f'<g font-family="Arial,Helvetica,sans-serif"><text x="2" y="-58" fill="var(--text)" font-size="18">Contributions · {years}</text>'
     for x, label in month_labels(weeks, columns, columns[-1] + 12, 40):
-        labels += f'<text x="{x:g}" y="-10" fill="var(--muted)" font-size="16">{label}</text>'
+        labels += f'<text class="month" x="{x:g}" y="-26" fill="var(--muted)" font-size="16">{label}</text>'
     labels += '</g>'
     x, y, width, height = map(float, doc.attrib['viewBox'].split())
-    y -= 32
-    height += 32
+    y -= 56
+    height += 56
     source = re.sub(r'viewBox="[^"]+"', f'viewBox="{x:g} {y:g} {width:g} {height:g}"', source, count=1)
     source = re.sub(r'height="[^"]+"', f'height="{height:g}"', source, count=1)
     background = f'<rect x="{x+2:g}" y="{y+2:g}" width="{width-4:g}" height="{height-4:g}" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="3"/>'
